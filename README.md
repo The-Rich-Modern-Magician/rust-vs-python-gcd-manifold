@@ -118,7 +118,7 @@ To evaluate real-world hardware constraints, this benchmark deliberately sourced
 
 ---
 
-### سجل القياس الفعلي للصورة الواحدة في Python / Verified Python Single-Image Execution Log / Python単一画像完走の实測生ログ（71分03秒）
+### سجل القياس الفعلي للصورة الواحدة في Python / Verified Python Single-Image Execution Log / Python単一画像完走の実測生ログ（71分03秒）
 
 <div dir="rtl" lang="ar">
 
@@ -132,8 +132,7 @@ Full end-to-end execution of the reference baseline (`sakura_snow_gcd_fusion.py`
 
 <details>
 <summary>📋 Click to expand raw terminal execution log (0.00% → 99.99% / 4,263.72s)</summary>
-
-```text
+<pre>
 Progress: 0.00% - Elapsed: 0.00s - Remaining: -0.00s
 Progress: 1.00% - Elapsed: 44.63s - Remaining: 4419.15s
 Progress: 2.00% - Elapsed: 87.70s - Remaining: 4297.54s
@@ -235,8 +234,8 @@ Progress: 96.99% - Elapsed: 4136.58s - Remaining: 128.24s
 Progress: 97.99% - Elapsed: 4179.17s - Remaining: 85.60s
 Progress: 98.99% - Elapsed: 4221.10s - Remaining: 42.95s
 Progress: 99.99% - Elapsed: 4263.72s - Remaining: 0.31s
+</pre>
 </details>
-```
 
 ---
 
