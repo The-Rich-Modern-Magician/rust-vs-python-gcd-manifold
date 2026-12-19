@@ -118,6 +118,128 @@ To evaluate real-world hardware constraints, this benchmark deliberately sourced
 
 ---
 
+### سجل القياس الفعلي للصورة الواحدة في Python / Verified Python Single-Image Execution Log / Python単一画像完走の实測生ログ（71分03秒）
+
+<div dir="rtl" lang="ar">
+
+أثبت التشغيل الفعلي الكامل للنص البرمجي المرجعي (`sakura_snow_gcd_fusion.py`) أن معالجة صورة واحدة بدقة 1024×1024 استغرقت **4,263.72 ثانية (71 دقيقة و3 ثوانٍ)** من البداية إلى النهاية — أي ما يعادل **~568 ساعة (~23.7 يوماً)** لـ 480 صورة، مما يرفع التفوق الفعلي لمحرك Rust إلى **~109,000×** (زمن `real`) و**~640,000×** (زمن `user`).
+
+</div>
+
+Full end-to-end execution of the reference baseline (`sakura_snow_gcd_fusion.py`) on a single 1024×1024 image required **4,263.72 seconds (71 minutes 03 seconds)** — extrapolating to **~568 hours (~23.7 days)** for 480 images, raising Rust's verified real-world advantage to **~109,000× (`real`)** and **~640,000× (`user`)**.
+
+公開用リファレンスコード（`sakura_snow_gcd_fusion.py`）を1024×1024画像1枚に対して最後まで完走させた実測ログでは、完了までに **4,263.72秒（71分03秒）** を要しました。480枚換算では **約568時間（約23.7日間）** に相当し、Rustエンジン（全480枚 `real` 18.7秒／`user` 3.2秒）との実測性能差は **約109,000倍（`real`基準）〜約640,000倍（`user`基準）** に達します。
+
+<details>
+<summary>📋 Click to expand raw terminal execution log (0.00% → 99.99% / 4,263.72s)</summary>
+
+```text
+Progress: 0.00% - Elapsed: 0.00s - Remaining: -0.00s
+Progress: 1.00% - Elapsed: 44.63s - Remaining: 4419.15s
+Progress: 2.00% - Elapsed: 87.70s - Remaining: 4297.54s
+Progress: 3.00% - Elapsed: 130.36s - Remaining: 4215.34s
+Progress: 4.00% - Elapsed: 172.94s - Remaining: 4150.84s
+Progress: 5.00% - Elapsed: 214.48s - Remaining: 4075.44s
+Progress: 6.00% - Elapsed: 257.21s - Remaining: 4029.97s
+Progress: 7.00% - Elapsed: 300.53s - Remaining: 3993.01s
+Progress: 8.00% - Elapsed: 342.69s - Remaining: 3941.29s
+Progress: 9.00% - Elapsed: 384.43s - Remaining: 3887.29s
+Progress: 10.00% - Elapsed: 426.37s - Remaining: 3837.65s
+Progress: 11.00% - Elapsed: 469.07s - Remaining: 3795.54s
+Progress: 12.00% - Elapsed: 511.36s - Remaining: 3750.25s
+Progress: 13.00% - Elapsed: 553.71s - Remaining: 3705.89s
+Progress: 14.00% - Elapsed: 596.54s - Remaining: 3664.74s
+Progress: 15.00% - Elapsed: 639.72s - Remaining: 3625.41s
+Progress: 16.00% - Elapsed: 681.91s - Remaining: 3580.34s
+Progress: 17.00% - Elapsed: 723.71s - Remaining: 3533.74s
+Progress: 18.00% - Elapsed: 765.60s - Remaining: 3488.05s
+Progress: 19.00% - Elapsed: 807.56s - Remaining: 3443.06s
+Progress: 20.00% - Elapsed: 850.15s - Remaining: 3400.91s
+Progress: 21.00% - Elapsed: 893.01s - Remaining: 3359.73s
+Progress: 22.00% - Elapsed: 936.39s - Remaining: 3320.24s
+Progress: 23.00% - Elapsed: 979.86s - Remaining: 3280.72s
+Progress: 24.00% - Elapsed: 1022.81s - Remaining: 3239.20s
+Progress: 25.00% - Elapsed: 1065.74s - Remaining: 3197.54s
+Progress: 26.00% - Elapsed: 1108.53s - Remaining: 3155.35s
+Progress: 27.00% - Elapsed: 1151.60s - Remaining: 3113.88s
+Progress: 28.00% - Elapsed: 1193.58s - Remaining: 3069.51s
+Progress: 29.00% - Elapsed: 1235.49s - Remaining: 3025.12s
+Progress: 30.00% - Elapsed: 1279.33s - Remaining: 2985.40s
+Progress: 31.00% - Elapsed: 1321.35s - Remaining: 2941.38s
+Progress: 32.00% - Elapsed: 1364.14s - Remaining: 2899.11s
+Progress: 33.00% - Elapsed: 1406.65s - Remaining: 2856.23s
+Progress: 34.00% - Elapsed: 1448.67s - Remaining: 2812.44s
+Progress: 35.00% - Elapsed: 1491.24s - Remaining: 2769.76s
+Progress: 36.00% - Elapsed: 1533.33s - Remaining: 2726.23s
+Progress: 37.00% - Elapsed: 1575.77s - Remaining: 2683.37s
+Progress: 38.00% - Elapsed: 1619.08s - Remaining: 2641.96s
+Progress: 39.00% - Elapsed: 1662.99s - Remaining: 2601.39s
+Progress: 40.00% - Elapsed: 1705.85s - Remaining: 2559.08s
+Progress: 41.00% - Elapsed: 1748.65s - Remaining: 2516.66s
+Progress: 42.00% - Elapsed: 1790.76s - Remaining: 2473.26s
+Progress: 43.00% - Elapsed: 1833.87s - Remaining: 2431.25s
+Progress: 44.00% - Elapsed: 1877.37s - Remaining: 2389.69s
+Progress: 45.00% - Elapsed: 1919.95s - Remaining: 2346.91s
+Progress: 46.00% - Elapsed: 1962.35s - Remaining: 2303.93s
+Progress: 47.00% - Elapsed: 2004.71s - Remaining: 2260.94s
+Progress: 48.00% - Elapsed: 2047.53s - Remaining: 2218.46s
+Progress: 49.00% - Elapsed: 2090.42s - Remaining: 2176.06s
+Progress: 50.00% - Elapsed: 2133.36s - Remaining: 2133.67s
+Progress: 51.00% - Elapsed: 2176.27s - Remaining: 2091.23s
+Progress: 52.00% - Elapsed: 2220.36s - Remaining: 2049.87s
+Progress: 53.00% - Elapsed: 2262.24s - Remaining: 2006.44s
+Progress: 54.00% - Elapsed: 2305.61s - Remaining: 1964.35s
+Progress: 55.00% - Elapsed: 2348.50s - Remaining: 1921.81s
+Progress: 56.00% - Elapsed: 2391.96s - Remaining: 1879.71s
+Progress: 57.00% - Elapsed: 2435.02s - Remaining: 1837.25s
+Progress: 58.00% - Elapsed: 2478.16s - Remaining: 1794.84s
+Progress: 59.00% - Elapsed: 2521.96s - Remaining: 1752.86s
+Progress: 60.00% - Elapsed: 2564.76s - Remaining: 1710.15s
+Progress: 61.00% - Elapsed: 2606.95s - Remaining: 1667.05s
+Progress: 62.00% - Elapsed: 2649.30s - Remaining: 1624.07s
+Progress: 63.00% - Elapsed: 2691.86s - Remaining: 1581.24s
+Progress: 64.00% - Elapsed: 2733.97s - Remaining: 1538.17s
+Progress: 65.00% - Elapsed: 2776.51s - Remaining: 1495.35s
+Progress: 66.00% - Elapsed: 2819.32s - Remaining: 1452.68s
+Progress: 67.00% - Elapsed: 2862.41s - Remaining: 1410.15s
+Progress: 68.00% - Elapsed: 2905.59s - Remaining: 1367.64s
+Progress: 68.99% - Elapsed: 2948.60s - Remaining: 1325.04s
+Progress: 69.99% - Elapsed: 2991.30s - Remaining: 1282.30s
+Progress: 70.99% - Elapsed: 3034.56s - Remaining: 1239.78s
+Progress: 71.99% - Elapsed: 3076.55s - Remaining: 1196.75s
+Progress: 72.99% - Elapsed: 3119.79s - Remaining: 1154.21s
+Progress: 73.99% - Elapsed: 3161.86s - Remaining: 1111.23s
+Progress: 74.99% - Elapsed: 3204.48s - Remaining: 1068.47s
+Progress: 75.99% - Elapsed: 3246.44s - Remaining: 1025.50s
+Progress: 76.99% - Elapsed: 3289.03s - Remaining: 982.75s
+Progress: 77.99% - Elapsed: 3331.44s - Remaining: 939.95s
+Progress: 78.99% - Elapsed: 3374.51s - Remaining: 897.33s
+Progress: 79.99% - Elapsed: 3416.89s - Remaining: 854.53s
+Progress: 80.99% - Elapsed: 3459.63s - Remaining: 811.83s
+Progress: 81.99% - Elapsed: 3502.83s - Remaining: 769.22s
+Progress: 82.99% - Elapsed: 3544.82s - Remaining: 726.36s
+Progress: 83.99% - Elapsed: 3586.24s - Remaining: 683.40s
+Progress: 84.99% - Elapsed: 3628.07s - Remaining: 640.56s
+Progress: 85.99% - Elapsed: 3670.12s - Remaining: 597.77s
+Progress: 86.99% - Elapsed: 3712.12s - Remaining: 554.99s
+Progress: 87.99% - Elapsed: 3754.58s - Remaining: 512.30s
+Progress: 88.99% - Elapsed: 3796.38s - Remaining: 469.53s
+Progress: 89.99% - Elapsed: 3839.17s - Remaining: 426.88s
+Progress: 90.99% - Elapsed: 3881.84s - Remaining: 384.23s
+Progress: 91.99% - Elapsed: 3923.26s - Remaining: 341.46s
+Progress: 92.99% - Elapsed: 3966.46s - Remaining: 298.86s
+Progress: 93.99% - Elapsed: 4008.82s - Remaining: 256.19s
+Progress: 94.99% - Elapsed: 4051.67s - Remaining: 213.56s
+Progress: 95.99% - Elapsed: 4094.43s - Remaining: 170.91s
+Progress: 96.99% - Elapsed: 4136.58s - Remaining: 128.24s
+Progress: 97.99% - Elapsed: 4179.17s - Remaining: 85.60s
+Progress: 98.99% - Elapsed: 4221.10s - Remaining: 42.95s
+Progress: 99.99% - Elapsed: 4263.72s - Remaining: 0.31s
+</details>
+```
+
+---
+
 ## 4. مقارنة البنية والأداء القياسي (480 صورة) / Architecture & Benchmark Comparison / Python ベースライン再現コード（ベンチマーク比較対象）
 
 Full Python reference code: [`sakura_snow_gcd_fusion.py`](./sakura_snow_gcd_fusion.py)
@@ -131,6 +253,23 @@ Full Python reference code: [`sakura_snow_gcd_fusion.py`](./sakura_snow_gcd_fusi
 | **إجمالي زمن 480 صورة (4 قواعد × 4 محركات)**<br>Total for 480 Images (4 Bases × 4 Engines)<br>全480枚の合計処理時間 | **~160 ساعة (~6.7 أيام)**<br>**~160 hours (~6.7 days)**<br>**約 160時間（約6.7日間）** | **~18.7 ثانية** (`real` مع I/O) / **~3.2 ثانية** (`user` CPU)<br>**~18.7 s** (`real` w/ USB I/O) / **~3.2 s** (`user` CPU)<br>**約 18.7秒**（`real`） / **約 3.2秒**（`user`） | **160h → 18.7s** |
 
 ---
+
+## 5. تسجيلات الفيديو الخام للاختبار (MP4) / Raw Benchmark Video Logs / 実測ベンチマーク生動画アーカイブ
+
+https://github.com/user-attachments/assets/45f91068-8694-415b-9791-1c7ae470f535
+
+https://github.com/user-attachments/assets/15e4e009-80c9-4704-8a9b-b675dc89ca49
+
+https://github.com/user-attachments/assets/aaec54b0-54d7-4a7b-8477-151faa90279a
+
+https://github.com/user-attachments/assets/16efca78-430c-4ba3-bab6-25fe2444f52a
+
+https://github.com/user-attachments/assets/cf11e62b-97bb-40aa-ae4c-a384c8891151
+
+https://github.com/user-attachments/assets/5559163c-68dc-48cb-ba00-5b0d015bc850
+
+---
+
 
 💼 Business Inquiries & Paid Consulting: TheRichModernMagician@tuta.com
 
